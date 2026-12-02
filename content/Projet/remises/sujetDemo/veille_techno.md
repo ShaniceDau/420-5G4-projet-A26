@@ -249,7 +249,7 @@ Elle explique comment le plan de contrôle et les nœuds communiquent, avec un s
 
 [https://kubernetes.io/docs/concepts/workloads/](https://kubernetes.io/docs/concepts/workloads/)
 
-Elle couvre les objets que l'on manipule au quotidien
+Elle couvre les objets que l'on manipule au quotidien.
 
 ## Autres sources
 
