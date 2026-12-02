@@ -219,3 +219,45 @@ Pour approfondir, je recommande particulièrement ces trois lectures officielles
 - [Workloads – Comprendre les Pods et Deployments.](https://kubernetes.io/docs/concepts/workloads/?utm_source=chatgpt.com)
 
 {{% /expand %}}
+
+**Source pivot**
+La documentation sur [kubernetes.io](https://kubernetes.io/docs/concepts/architecture/) couvre 90% de la synthèse émis par Claude.
+
+## Corpus pour les notes de cours
+
+**Documentation officielle**
+
+**Overview, la vue d'ensemble de Kubernetes**
+
+[https://kubernetes.io/docs/concepts/overview/](https://kubernetes.io/docs/concepts/overview/)
+
+C'est la source pivot de la définition et des fonctionnalités. Les réponses de Claude et de ChatGPT en sont toutes les deux une reformulation.
+
+**Kubernetes Components, les composants d'un cluster**
+
+[https://kubernetes.io/docs/concepts/overview/components/](https://kubernetes.io/docs/concepts/overview/components/)
+
+Elle décrit précisément chaque composant (API server, etcd, scheduler, kubelet, kube-proxy).
+
+**Cluster Architecture**
+
+[https://kubernetes.io/docs/concepts/architecture/](https://kubernetes.io/docs/concepts/architecture/)
+
+Elle explique comment le plan de contrôle et les nœuds communiquent, avec un schéma de référence.
+
+**Workloads : pods, Deployments, etc.**
+
+[https://kubernetes.io/docs/concepts/workloads/](https://kubernetes.io/docs/concepts/workloads/)
+
+Elle couvre les objets que l'on manipule au quotidien
+
+## Autres sources
+
+**[Chaîne de la communauté Kubernetes](https://www.youtube.com/@KubernetesCommunity)**
+
+
+Elle est gérée par les contributeurs et contient les enregistrements des réunions des groupes de travail et de l'appel communautaire du jeudi. C'est la source la plus transparente : on voit les décisions se prendre en direct.
+
+**[Aurélie Vache (en français)](https://www.youtube.com/c/AurelieVache)**
+
+Elle vulgarise Kubernetes avec des schémas. Sa chaîne est recommandée dans un support de cours.
