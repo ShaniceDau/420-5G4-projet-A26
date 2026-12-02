@@ -7,9 +7,9 @@ weight = 1
 
 La question posée au LLM : *Expliques-moi c'est quoi Kubernetes (sources)*
 
-Selon Claude Kubernetes : *Kubernetes (souvent abrégé « K8s ») est une plateforme open source d'orchestration de conteneurs qui automatise le déploiement, la gestion et la mise à l'échelle des applications conteneurisées. Le nom vient du grec et signifie « timonier » ou « pilote ». C'est d'ailleurs pour ça que le logo est une barre de navire.*
+Selon Claude Kubernetes : *Kubernetes (souvent abrégé « K8s ») est une plateforme open source d'orchestration de conteneurs qui automatise le déploiement, la gestion et la mise à l'échelle des applications conteneurisées. Le nom vient du grec et signifie « timonier » ou « pilote ». C'est d'ailleurs pour ça que le logo est une barre de navire.* [redhat](https://www.redhat.com/en/topics/containers/what-is-kubernetes) [kubernetes](https://kubernetes.io/docs/concepts/overview/)
 
-*Le problème qu'il résout. Un conteneur (avec Docker, par exemple) emballe une application et tout ce dont elle a besoin pour tourner. C'est simple quand on en a un ou deux. Quand on en a des centaines répartis sur des dizaines de serveurs, il faut que quelque chose décide où chacun tourne, le redémarre s'il plante, répartisse le trafic et ajoute des copies quand la charge augmente. C'est ce rôle d'« orchestrateur » que joue Kubernetes. Docker et Kubernetes ne sont donc pas concurrents : il s'agit plutôt d'utiliser Kubernetes avec Docker pour conteneuriser ses applications et les faire tourner à grande échelle.*
+*Le problème qu'il résout. Un conteneur (avec Docker, par exemple) emballe une application et tout ce dont elle a besoin pour tourner. C'est simple quand on en a un ou deux. Quand on en a des centaines répartis sur des dizaines de serveurs, il faut que quelque chose décide où chacun tourne, le redémarre s'il plante, répartisse le trafic et ajoute des copies quand la charge augmente. C'est ce rôle d'« orchestrateur » que joue Kubernetes. Docker et Kubernetes ne sont donc pas concurrents : il s'agit plutôt d'utiliser Kubernetes avec Docker pour conteneuriser ses applications et les faire tourner à grande échelle.* [google](https://cloud.google.com/learn/what-is-kubernetes?hl=nb)
 
 *Une analogie. Si les conteneurs sont des marchandises dans des boîtes standardisées, Kubernetes est le capitaine du port. Il décide sur quel navire (serveur) placer chaque boîte, il surveille la cargaison et il remplace ce qui tombe à l'eau.*
 
@@ -17,34 +17,34 @@ Selon Claude Kubernetes : *Kubernetes (souvent abrégé « K8s ») est une plate
 
 **Comment c'est organisé**
 
-Un déploiement Kubernetes s'appelle un cluster. Il se divise en deux couches : le plan de contrôle (control plane), qui prend les décisions globales et gère le cluster, et les nœuds de travail (worker nodes), qui exécutent concrètement les applications dans des conteneurs. 
+Un déploiement Kubernetes s'appelle un cluster. Il se divise en deux couches : le plan de contrôle (control plane), qui prend les décisions globales et gère le cluster, et les nœuds de travail (worker nodes), qui exécutent concrètement les applications dans des conteneurs. [redhat](https://www.redhat.com/en/topics/containers/kubernetes-architecture) 
 redhat
 
-- **Pods** : c'est la plus petite unité. Chaque application a un ou plusieurs conteneurs, regroupés dans des pods Kubernetes. 
+- **Pods** : c'est la plus petite unité. Chaque application a un ou plusieurs conteneurs, regroupés dans des pods Kubernetes. [redhat](https://www.redhat.com/en/topics/containers/what-is-kubernetes)
 
 - **Plan de contrôle** (le « cerveau ») :
-    - API server : il expose l'API Kubernetes et sert de porte d'entrée au plan de contrôle. 
-    - etcd : c'est la base de données clé-valeur qui contient l'état du cluster. 
-    - scheduler : il repère les pods qui n'ont pas encore de nœud et assigne chacun à un nœud approprié. 
-    - controller-manager : il fait tourner des boucles de contrôle. Le contrôleur de nœuds, par exemple, détecte quand un nœud tombe et réagit. 
+    - API server : il expose l'API Kubernetes et sert de porte d'entrée au plan de contrôle. [k8s](https://www.redhat.com/en/topics/containers/kubernetes-architecture)
+    - etcd : c'est la base de données clé-valeur qui contient l'état du cluster. redhat](https://www.redhat.com/en/blog/kubernetes-components)
+    - scheduler : il repère les pods qui n'ont pas encore de nœud et assigne chacun à un nœud approprié. [kubernetes](https://kubernetes.io/docs/concepts/overview/components/?WT.mc_id=ravikirans)
+    - controller-manager : il fait tourner des boucles de contrôle. Le contrôleur de nœuds, par exemple, détecte quand un nœud tombe et réagit. [kubernetes](https://kubernetes.io/docs/concepts/architecture/?WT.mc_id=ravikirans)
 
-- **Sur chaque nœud** : le kubelet s'assure que les pods tournent, conteneurs compris, et un container runtime exécute les conteneurs. 
+- **Sur chaque nœud** : le kubelet s'assure que les pods tournent, conteneurs compris, et un container runtime exécute les conteneurs. [kubernetes](https://kubernetes.io/docs/concepts/overview/components/) 
 
 **Le principe clé : l'état désiré**
 
-On ne donne pas à Kubernetes une liste d'ordres à exécuter. On lui décrit l'état voulu, par exemple « je veux 3 copies de mon application web ». En pratique, on soumet ces descriptions sous forme de fichiers YAML à l'API Kubernetes, en général avec l'outil en ligne de commande kubectl. Kubernetes distingue l'état désiré et l'état réel, et utilise etcd pour suivre les deux. Si une copie meurt, il en relance une automatiquement pour revenir à l'état demandé. C'est ce qu'on appelle l'« auto-réparation ». 
+On ne donne pas à Kubernetes une liste d'ordres à exécuter. On lui décrit l'état voulu, par exemple « je veux 3 copies de mon application web ». En pratique, on soumet ces descriptions sous forme de fichiers YAML à l'API Kubernetes, en général avec l'outil en ligne de commande kubectl. Kubernetes distingue l'état désiré et l'état réel, et utilise etcd pour suivre les deux. Si une copie meurt, il en relance une automatiquement pour revenir à l'état demandé. C'est ce qu'on appelle l'« auto-réparation ». [google](https://cloud.google.com/learn/what-is-kubernetes?hl=hr) [redhat](https://www.redhat.com/en/blog/kubernetes-components) 
 
 **Ce qu'il apporte concrètement**
-- **Découverte de services et répartition de charge** : Kubernetes peut exposer un conteneur via un nom DNS ou sa propre adresse IP. 
-- **Placement optimisé** : on lui indique combien de CPU et de mémoire chaque conteneur demande, et il les répartit sur les nœuds pour utiliser au mieux les ressources. 
-- **Mises à jour contrôlées** : on peut lancer, mettre en pause, reprendre ou annuler un déploiement (rollout). 
-- **Gestion des secrets** : il stocke et gère des informations sensibles comme des mots de passe, des jetons OAuth ou des clés SSH. 
+- **Découverte de services et répartition de charge** : Kubernetes peut exposer un conteneur via un nom DNS ou sa propre adresse IP. [kubernetes](https://kubernetes.io/docs/concepts/overview/?pubDate=20261012) 
+- **Placement optimisé** : on lui indique combien de CPU et de mémoire chaque conteneur demande, et il les répartit sur les nœuds pour utiliser au mieux les ressources. [kubernetes](https://kubernetes.io/docs/concepts/overview/?pubDate=20261012)
+- **Mises à jour contrôlées** : on peut lancer, mettre en pause, reprendre ou annuler un déploiement (rollout). [ibm](https://www.ibm.com/think/topics/kubernetes)
+- **Gestion des secrets** : il stocke et gère des informations sensibles comme des mots de passe, des jetons OAuth ou des clés SSH. [kubernetes](https://kubernetes.io/docs/concepts/overview/) 
 
-- **Portabilité**: il fonctionne sur des serveurs physiques, des machines virtuelles, les clouds publics et privés, et les environnements hybrides. 
+- **Portabilité**: il fonctionne sur des serveurs physiques, des machines virtuelles, les clouds publics et privés, et les environnements hybrides. [redhat](https://www.redhat.com/en/topics/containers/what-is-kubernetes)
 
 **Un peu d'histoire**
 
-Kubernetes a été développé chez Google et publié en open source en 2014. Il s'inspire de Borg, le système interne de gestion de clusters de Google. En 2015, Google l'a confié à la Cloud Native Computing Foundation (CNCF), qui en a fait son premier projet hébergé en mars 2016. C'est aujourd'hui l'outil d'orchestration de conteneurs le plus utilisé au monde. 
+Kubernetes a été développé chez Google et publié en open source en 2014. Il s'inspire de Borg, le système interne de gestion de clusters de Google. En 2015, Google l'a confié à la Cloud Native Computing Foundation (CNCF), qui en a fait son premier projet hébergé en mars 2016. C'est aujourd'hui l'outil d'orchestration de conteneurs le plus utilisé au monde. [google](https://cloud.google.com/learn/what-is-kubernetes?hl=hu)
 
 À noter : Kubernetes est puissant mais assez complexe. Pour une petite application sur un seul serveur, c'est souvent trop. Il devient vraiment utile quand on gère beaucoup de services, qu'on a besoin de haute disponibilité ou que la charge varie beaucoup.
 
@@ -214,8 +214,8 @@ kubectl delete deployment mon-app
 Kubernetes est un outil qui automatise la gestion des applications conteneurisées. Il permet de déployer des applications, de gérer plusieurs instances, de remplacer celles qui tombent en panne et de s'adapter aux variations du trafic.
 
 Pour approfondir, je recommande particulièrement ces trois lectures officielles :
-- Overview – Comprendre Kubernetes.
-- Cluster Architecture – Comprendre son architecture.
-- Workloads – Comprendre les Pods et Deployments.
+- [Overview – Comprendre Kubernetes.](https://kubernetes.io/docs/concepts/overview/?utm_source=chatgpt.com)
+- [Cluster Architecture – Comprendre son architecture.](https://kubernetes.io/docs/concepts/architecture/?utm_source=chatgpt.com)
+- [Workloads – Comprendre les Pods et Deployments.](https://kubernetes.io/docs/concepts/workloads/?utm_source=chatgpt.com)
 
 {{% /expand %}}
