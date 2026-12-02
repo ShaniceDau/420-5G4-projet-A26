@@ -2,7 +2,7 @@
 title = "Kubernetes"
 weight = 1
 [params]
-  author = 'Thomas Piquet'
+  author = 'Shanice Daudier'
 +++
 
 > [!info] 

@@ -13,7 +13,7 @@ Selon Claude Kubernetes : *Kubernetes (souvent abrégé « K8s ») est une plate
 
 *Une analogie. Si les conteneurs sont des marchandises dans des boîtes standardisées, Kubernetes est le capitaine du port. Il décide sur quel navire (serveur) placer chaque boîte, il surveille la cargaison et il remplace ce qui tombe à l'eau.*
 
-{{% expand title="**Informations de plus sur Kubernetes selon Claude**"%}}
+{{% expand title="**Suite de la réponse de Claude sur Kubernetes**"%}}
 
 **Comment c'est organisé**
 
@@ -50,21 +50,21 @@ Kubernetes a été développé chez Google et publié en open source en 2014. Il
 
 {{% /expand %}}
 
-## À quel point un LLM peut être fiable?
+## À quel point peut-on se fier à un LLM?
 
-Le prompt utilisé ci-dessus a été fait sur le modèle Claude Opus 5.5. Pour une première explication, la réponse de Claude est bonne, car elle présente la définition avec l'étymologie, le problème qu'il résoud et l'architechture de Kubernetes. Le LLM a présenté aussi les fonctionnalités ansiq ue l'histoire de celui-ci.De plus, la réponse indique une mise en garde sur le le fait que cette technologie ne peut être utilisée sur des petites applications car elle est trop lourde. Claude a fourni des sources de sa réponce à la demande de mon prompt. La plupart des afformations sont rattachées à une page web qui est vérifiable. La réponse du LLm n'est pas forcément complète parce qu'elle n'explique pas comment s'en servir ni à où en est Kubernetes aujourdh'hui.
+Le prompt utilisé ci-dessus a été fait sur le modèle Claude Opus 5.5. Pour une première explication, la réponse de Claude est bonne, car elle présente la définition avec l'étymologie, le problème qu'il résout et l'architechture de Kubernetes. Le LLM a présenté aussi les fonctionnalités ainsi que l'histoire de celui-ci. De plus, la réponse indique une mise en garde sur le le fait que cette technologie ne peut être utilisée sur des petites applications car elle est trop lourde. Claude a fourni des sources de sa réponce à la demande de mon prompt. La plupart des afformations sont rattachées à une page web qui est vérifiable. La réponse du LLm n'est pas forcément complète parce qu'elle n'explique pas comment s'en servir ni à où en est Kubernetes aujourdh'hui.
 
 ## Comparaison avec un moteur de recherche
 
-En tapant << c'est quoi Kubernetes >> sur Google, les sites qui ressortent en tête sont les sources que Claude a émis dans sa réponse comme *Red Hat* et *kubernetes.ios*. L'avantage de ce LLM est que les informations sont dans la langue que le prompt a été fait et que c'est adapté à un débutant qui peut lire celles-ci en 1 minute au lieu de 20 minutes. Dans un moteur de recherche on voit chaque source séparément avec sa date et son auteur. 
+En tapant << c'est quoi Kubernetes >> sur Google, les sites qui ressortent en tête sont les sources que Claude a émis dans sa réponse comme *Red Hat* et *kubernetes.ios*. L'avantage de ce LLM est que les informations sont dans la langue que le prompt a été fait et que c'est adapté à un débutant qui peut lire celles-ci en 1 minute au lieu de 20 minutes. Il regroupe toutes les informations des sites officiels et le met dans des paragraphes simplifiés. Dans un moteur de recherche on voit chaque source séparément avec sa date et son auteur. Les sites peuvent être dédiés qu'à un point sur le sujet de la technologie parmis tant d'autre. Donc il serait important d'aller trier de source en source pour trouver le plus d'informations possible sur la technologie. C'est interessant, car il est possible d'avoir plus de détails sur un aspect de Kubernetes comparé à un LLM qui regroupe tout, mais la collecte d'informations à l'aide d'un moteur de recherche peut prendre plus de temps. 
 
 ## Comparaison avec un autre LLM 
 
-Le même prompt qui a été fait sur Claude a été testé sur ChatGPT à l'aide du modèle GPT-6. ChatGPT explque plus à quoi sert Kubernetes et il explique comment utilisé cette technologie. Quant à Claude lui explique plus ce qu'est Kubernetes et comment il fonctionne à l'intérieur (architecture). 
+Le même prompt qui a été fait sur Claude a été testé sur ChatGPT à l'aide du modèle GPT-6. ChatGPT explique plus à quoi sert Kubernetes et il explique comment utilisé cette technologie. Quant à Claude lui explique plus ce qu'est Kubernetes et comment il fonctionne à l'intérieur (architecture). 
 
 **Avantage de ChatGPT**
 
-La nuance Docker, c'est le point où ChatGPT bat clairement Claude. Il explique que Kubernetes peut utiliser containerd ou CRI-O et n'a pas besoin de Docker Engine, ce qui est exact depuis la v1.24. L'exemple de l'application web, le scénario « un pod tombe et il est remplacé » et les commandes kubectl rendent la réponse plus utile pour quelqu'un qui veut passer à la pratique. Les objets Deployment et Service. Ils sont essentiels pour utiliser Kubernetes et Claude les a pas mis. 
+La nuance Docker, c'est le point où ChatGPT bat clairement Claude. Il explique que Kubernetes peut utiliser containerd ou CRI-O et n'a pas besoin de Docker Engine, ce qui est exact depuis la v1.24. L'exemple de l'application web, le scénario « un pod tombe et il est remplacé » et les commandes kubectl rendent la réponse plus utile pour quelqu'un qui veut passer à la pratique. Les objets Deployment et Service. Ils sont essentiels pour utiliser Kubernetes et Claude les a pas mis. Ce qui est bien avec ChatGPT, celui-ci fourni des images d'explications. Ce qui permet d'illustrer comment Kubernetes fonctionne. À la fin de sa réponse, elle donne aussi des lignes de commande de base à effectuer pour certaines fonctionnalités. En plus de cela, il propose par où commencer pour apprendre Kubernetes.
 
 **Avantage de Claude**
 
@@ -73,7 +73,9 @@ Pour l'architecture, ChatGPT ne parle ni du plan de contrôle, ni d'etcd, ni du 
 {{% expand title="**La réponse de ChatGPT**"%}}
 
 Kubernetes : explication simple et complète
-1. Qu'est-ce que Kubernetes ?
+
+**1. Qu'est-ce que Kubernetes ?**
+
 Kubernetes est une plateforme open source qui permet d'automatiser le déploiement, la gestion et la mise à l'échelle d'applications qui fonctionnent dans des conteneurs.
 
 On l'appelle aussi K8s (K + 8 lettres + s).
@@ -82,8 +84,8 @@ Concrètement, Kubernetes permet de gérer automatiquement plusieurs conteneurs 
 
 Sa principale fonction est de s'assurer que les applications restent disponibles et fonctionnelles, même lorsqu'il y a des problèmes techniques ou une augmentation du nombre d'utilisateurs.
 
-Source : Documentation officielle Kubernetes – Overview.
-2. Pourquoi a-t-on besoin de Kubernetes ?
+**2. Pourquoi a-t-on besoin de Kubernetes ?**
+
 Prenons un exemple.
 
 Imagine que tu développes une application Web composée de trois parties :
@@ -91,6 +93,9 @@ Imagine que tu développes une application Web composée de trois parties :
 - Backend : Node.js.
 - Base de données : MySQL.
 Tu décides de placer ces différentes parties dans des conteneurs.
+
+![](../../../../themes/hugo-theme-relearn/images/infrarchitecture.jpeg) 
+
 seniorproject.sit.kmutt.ac.th
 Maintenant, imagine que ton application reçoit 50 000 visiteurs simultanément.
 
@@ -101,21 +106,27 @@ Plusieurs problèmes peuvent survenir :
 - Tu peux avoir besoin de plusieurs copies de ton application.
 Sans système de gestion, tu devrais gérer beaucoup de ces opérations manuellement.
 
-Kubernetes automatise une grande partie de ce travail.
-3. Comment fonctionne Kubernetes ?
+**Kubernetes automatise une grande partie de ce travail.**
+
+**3. Comment fonctionne Kubernetes ?**
 Pour comprendre son fonctionnement, il faut connaître cinq concepts.
 cloudoptimo.com
-Concept	Définition
-Cluster	Ensemble de machines gérées par Kubernetes.
-Node	Machine physique ou virtuelle qui exécute les applications.
-Pod	Plus petite unité déployable de Kubernetes. Il contient un ou plusieurs conteneurs.
-Deployment	Permet de définir et maintenir le nombre de copies d'une application.
-Service	Permet aux applications et utilisateurs de communiquer avec les Pods.
+
+| **Concept** | **Définition** |
+| :--- | :--- |
+| Cluster |	Ensemble de machines gérées par Kubernetes. |
+| Node | Machine physique ou virtuelle qui exécute les applications. |
+| Pod | Plus petite unité déployable de Kubernetes. Il contient un ou plusieurs conteneurs. |
+| Deployment |	Permet de définir et maintenir le nombre de copies d'une application. |
+| Service |	Permet aux applications et utilisateurs de communiquer avec les Pods. |
+
 Source : Kubernetes – Cluster Architecture et Kubernetes – Workloads.
-Comprendre avec un exemple
+
+**Comprendre avec un exemple**
+
 Supposons que tu souhaites avoir trois copies de ton application.
 
-Tu demandes à Kubernetes :
+**Tu demandes à Kubernetes :**
 
 « Je veux que trois instances de mon application soient toujours disponibles. »
 
@@ -123,7 +134,8 @@ Kubernetes va essayer de maintenir cet état.
 Configuration souhaitée
 Deployment
 
-3 réplicas demandés
+**3 réplicas demandés**
+
 Pod 1
 Actif
 Pod 2
@@ -142,16 +154,21 @@ Cette capacité est appelée Self-healing (auto-réparation).
 
 Kubernetes peut remplacer un Pod défaillant afin de conserver le nombre d'instances demandé. Kubernetes+1
 
-4. Quelles sont les principales fonctionnalités ?
-Fonctionnalité	Utilité
-Self-healing	Remplace les instances défaillantes.
-Scaling	Augmente ou diminue le nombre d'instances.
-Load balancing	Distribue le trafic entre les applications.
-Deployment	Déploie les applications et leurs mises à jour.
-Rollback	Permet de revenir à une version précédente.
-Storage orchestration	Gère le stockage associé aux applications.
+**4. Quelles sont les principales fonctionnalités ?**
+
+| **Fonctionnalité** |	**Utilité** |
+| :--- | :--- |
+| Self-healing | Remplace les instances défaillantes. |
+| Scaling |	Augmente ou diminue le nombre d'instances. |
+| Load balancing | Distribue le trafic entre les applications. |
+| Deployment | Déploie les applications et leurs mises à jour. |
+| Rollback | Permet de revenir à une version précédente. |
+| Storage orchestration | Gère le stockage associé aux applications. |
+
 Source : Fonctionnalités officielles de Kubernetes.
-5. Quelle est la différence entre Docker et Kubernetes ?
+
+**5. Quelle est la différence entre Docker et Kubernetes ?**
+
 C'est probablement la distinction la plus importante à comprendre.
 Docker
 
@@ -159,12 +176,14 @@ Permet de construire des images et d'exécuter des conteneurs.
 Kubernetes
 
 Permet de gérer et d'automatiser l'exécution de nombreux conteneurs.
+
 Une analogie :
 - Docker permet de fabriquer et d'emballer les produits.
 - Kubernetes organise leur distribution, leur fonctionnement et leur disponibilité.
 Les deux technologies sont complémentaires. Kubernetes peut utiliser différents environnements d'exécution de conteneurs, notamment containerd et CRI-O. Il n'a donc pas besoin de Docker Engine pour exécuter les conteneurs. Kubernetes+1
 
-6. Dans quelles entreprises utilise-t-on Kubernetes ?
+**6. Dans quelles entreprises utilise-t-on Kubernetes ?**
+
 Kubernetes est utilisé dans différents secteurs :
 - Entreprises technologiques.
 - Banques et institutions financières.
@@ -172,8 +191,10 @@ Kubernetes est utilisé dans différents secteurs :
 - Commerce électronique.
 - Services infonuagiques (Cloud).
 - Entreprises qui utilisent des architectures microservices.
+
 Il est particulièrement utile lorsque les applications doivent être déployées à grande échelle et rester disponibles.
-7. Est-ce que Kubernetes remplace d'autres technologies ?
+
+**7. Est-ce que Kubernetes remplace d'autres technologies ?**
 Non. Voici comment les technologies peuvent travailler ensemble :
 Application
 
@@ -187,30 +208,35 @@ Gestion et orchestration des conteneurs
 Infrastructure
 
 Serveurs physiques, machines virtuelles ou Cloud
-8. Comment commencer à apprendre Kubernetes ?
+
+**8. Comment commencer à apprendre Kubernetes ?**
+
 Voici trois ressources gratuites pour commencer :
 1. Tutoriels officiels Kubernetes : apprendre les bases et réaliser des exercices.
 2. Minikube : installer un environnement Kubernetes local.
 3. Killercoda : pratiquer dans un terminal directement depuis ton navigateur.
 Tu peux aussi apprendre les commandes de base :
-# Afficher les informations du cluster
-kubectl cluster-info
 
-# Afficher les Pods
-kubectl get pods
+### Afficher les informations du cluster 
+` kubectl cluster-info `
 
-# Afficher les Nodes
-kubectl get nodes
+### Afficher les Pods
+` kubectl get pods `
 
-# Créer un déploiement
-kubectl create deployment mon-app --image=nginx
+### Afficher les Nodes
+` kubectl get nodes `
 
-# Augmenter le nombre de Pods à 3
-kubectl scale deployment mon-app --replicas=3
+### Créer un déploiement
+` kubectl create deployment mon-app --image=nginx `
 
-# Supprimer le déploiement
-kubectl delete deployment mon-app
-À retenir
+### Augmenter le nombre de Pods à 3
+` kubectl scale deployment mon-app --replicas=3 ` 
+
+### Supprimer le déploiement
+` kubectl delete deployment mon-app `
+
+**À retenir**
+
 Kubernetes est un outil qui automatise la gestion des applications conteneurisées. Il permet de déployer des applications, de gérer plusieurs instances, de remplacer celles qui tombent en panne et de s'adapter aux variations du trafic.
 
 Pour approfondir, je recommande particulièrement ces trois lectures officielles :
@@ -221,7 +247,8 @@ Pour approfondir, je recommande particulièrement ces trois lectures officielles
 {{% /expand %}}
 
 **Source pivot**
-La documentation sur [kubernetes.io](https://kubernetes.io/docs/concepts/architecture/) couvre 90% de la synthèse émis par Claude.
+
+La documentation sur [kubernetes.io](https://kubernetes.io/fr/docs/concepts/architecture/) couvre 90% de la synthèse émis par Claude.
 
 ## Corpus pour les notes de cours
 
@@ -229,35 +256,35 @@ La documentation sur [kubernetes.io](https://kubernetes.io/docs/concepts/archite
 
 **Overview, la vue d'ensemble de Kubernetes**
 
-[https://kubernetes.io/docs/concepts/overview/](https://kubernetes.io/docs/concepts/overview/)
+[https://kubernetes.io/docs/concepts/overview/](https://kubernetes.io/fr/docs/concepts/overview/)
 
-C'est la source pivot de la définition et des fonctionnalités. Les réponses de Claude et de ChatGPT en sont toutes les deux une reformulation.
+C'est la page d'introduction. Elle explique ce qu'est Kubernetes, d'où il vient (Google l'a rendu open source en 2014) et pourquoi on en a besoin quand on gère beaucoup de conteneurs. Elle précise aussi ce que Kubernetes ne fait pas : il ne compile pas votre code et ne fournit pas de base de données.
 
 **Kubernetes Components, les composants d'un cluster**
 
-[https://kubernetes.io/docs/concepts/overview/components/](https://kubernetes.io/docs/concepts/overview/components/)
+[https://kubernetes.io/docs/concepts/overview/components/](https://kubernetes.io/fr/docs/concepts/overview/components/)
 
-Elle décrit précisément chaque composant (API server, etcd, scheduler, kubelet, kube-proxy).
+Cette page liste les pièces d'un cluster avec une petite définition pour chacune. On y trouve l'API server, etcd, le scheduler et le controller-manager côté plan de contrôle, et le kubelet, kube-proxy et le moteur de conteneurs côté noeuds.
 
 **Cluster Architecture**
 
-[https://kubernetes.io/docs/concepts/architecture/](https://kubernetes.io/docs/concepts/architecture/)
+[https://kubernetes.io/docs/concepts/architecture/](https://kubernetes.io/fr/docs/concepts/architecture/)
 
-Elle explique comment le plan de contrôle et les nœuds communiquent, avec un schéma de référence.
+Avec un schéma de référence, cette page montre comment ces pièces communiquent entre elles. Elle présente aussi les différentes façons d'installer un cluster, par exemple sur ses propres machines ou avec un service géré comme GKE, EKS ou AKS.
 
 **Workloads : pods, Deployments, etc.**
 
-[https://kubernetes.io/docs/concepts/workloads/](https://kubernetes.io/docs/concepts/workloads/)
+[https://kubernetes.io/docs/concepts/workloads/](https://kubernetes.io/fr/docs/concepts/workloads/)
 
-Elle couvre les objets que l'on manipule au quotidien.
+Cette page explique pourquoi on ne crée presque jamais de pods à la main et présente les objets qui les gèrent à votre place : Deployment pour un site web, StatefulSet pour une base de données, DaemonSet pour placer un pod sur chaque noeud, ainsi que Job et CronJob pour les tâches ponctuelles ou programmées.
 
 ## Autres sources
 
-**[Chaîne de la communauté Kubernetes](https://www.youtube.com/@KubernetesCommunity)**
+<u>**[Chaîne de la communauté Kubernetes](https://www.youtube.com/@KubernetesCommunity)**</u>
 
 
-Elle est gérée par les contributeurs et contient les enregistrements des réunions des groupes de travail et de l'appel communautaire du jeudi. C'est la source la plus transparente : on voit les décisions se prendre en direct.
+Elle est gérée par les contributeurs et contient les enregistrements des réunions des groupes de travail.
 
-**[Aurélie Vache (en français)](https://www.youtube.com/c/AurelieVache)**
+<u>**[Aurélie Vache](https://www.youtube.com/c/AurelieVache)**</u>
 
 Elle vulgarise Kubernetes avec des schémas. Sa chaîne est recommandée dans un support de cours.
