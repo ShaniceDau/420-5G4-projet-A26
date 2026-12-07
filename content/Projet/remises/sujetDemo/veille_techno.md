@@ -94,7 +94,7 @@ Imagine que tu développes une application Web composée de trois parties :
 - Base de données : MySQL.
 Tu décides de placer ces différentes parties dans des conteneurs.
 
-![](../../../../themes/hugo-theme-relearn/images/infrarchitecture.jpeg) 
+![Architecture d'une application conteneurisée](/420-5G4/images/infrarchitecture.jpeg)
 
 seniorproject.sit.kmutt.ac.th
 Maintenant, imagine que ton application reçoit 50 000 visiteurs simultanément.
@@ -109,8 +109,10 @@ Sans système de gestion, tu devrais gérer beaucoup de ces opérations manuelle
 **Kubernetes automatise une grande partie de ce travail.**
 
 **3. Comment fonctionne Kubernetes ?**
+
 Pour comprendre son fonctionnement, il faut connaître cinq concepts.
-cloudoptimo.com
+
+![Architecture d'une application conteneurisée](/420-5G4/images/clusterarchitecture.jpeg)
 
 | **Concept** | **Définition** |
 | :--- | :--- |
@@ -131,26 +133,9 @@ Supposons que tu souhaites avoir trois copies de ton application.
 « Je veux que trois instances de mon application soient toujours disponibles. »
 
 Kubernetes va essayer de maintenir cet état.
-Configuration souhaitée
-Deployment
+![Architecture d'une application conteneurisée](/420-5G4/images/pods.png)
 
-**3 réplicas demandés**
-
-Pod 1
-Actif
-Pod 2
-Actif
-Pod 3
-Actif
-Que se passe-t-il si un Pod tombe en panne ?
-Pod 2
-
-En panne
-Nouveau Pod
-
-Remplacement
-Illustration du mécanisme de remplacement automatique d'un Pod.
-Cette capacité est appelée Self-healing (auto-réparation).
+Cette capacité est appelée **Self-healing (auto-réparation)**.
 
 Kubernetes peut remplacer un Pod défaillant afin de conserver le nombre d'instances demandé. Kubernetes+1
 
@@ -170,10 +155,25 @@ Source : Fonctionnalités officielles de Kubernetes.
 **5. Quelle est la différence entre Docker et Kubernetes ?**
 
 C'est probablement la distinction la plus importante à comprendre.
-Docker
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:1.5rem 0;">
 
-Permet de construire des images et d'exécuter des conteneurs.
-Kubernetes
+  <div>
+    <div style="border:1px solid #ddd; border-radius:12px; background:#fff; aspect-ratio:4/3; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+      <img src="/420-5G4/images/docker.jpeg" alt="Logo Docker" style="max-width:85%; max-height:85%; margin:0; border:none; box-shadow:none;">
+    </div>
+    <p style="margin:0.6rem 0 0.2rem;"><strong>Docker</strong></p>
+    <p style="margin:0;">Permet de construire des images et d'exécuter des conteneurs.</p>
+  </div>
+
+  <div>
+    <div style="border:1px solid #ddd; border-radius:12px; background:#fff; aspect-ratio:4/3; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+      <img src="/420-5G4/images/kubernetes.jpeg" alt="Logo Kubernetes" style="max-width:85%; max-height:85%; margin:0; border:none; box-shadow:none;">
+    </div>
+    <p style="margin:0.6rem 0 0.2rem;"><strong>Kubernetes</strong></p>
+    <p style="margin:0;">Permet de gérer et d'automatiser l'exécution de nombreux conteneurs.</p>
+  </div>
+
+</div>
 
 Permet de gérer et d'automatiser l'exécution de nombreux conteneurs.
 
@@ -195,19 +195,9 @@ Kubernetes est utilisé dans différents secteurs :
 Il est particulièrement utile lorsque les applications doivent être déployées à grande échelle et rester disponibles.
 
 **7. Est-ce que Kubernetes remplace d'autres technologies ?**
+
 Non. Voici comment les technologies peuvent travailler ensemble :
-Application
-
-React, Node.js, Python, Java...
-Docker
-
-Construction des images de conteneurs
-Kubernetes
-
-Gestion et orchestration des conteneurs
-Infrastructure
-
-Serveurs physiques, machines virtuelles ou Cloud
+![Architecture d'une application conteneurisée](/420-5G4/images/technologies.png)
 
 **8. Comment commencer à apprendre Kubernetes ?**
 
@@ -217,23 +207,25 @@ Voici trois ressources gratuites pour commencer :
 3. Killercoda : pratiquer dans un terminal directement depuis ton navigateur.
 Tu peux aussi apprendre les commandes de base :
 
-### Afficher les informations du cluster 
-` kubectl cluster-info `
+````bash
+# Afficher les informations du cluster
+kubectl cluster-info
 
-### Afficher les Pods
-` kubectl get pods `
+# Afficher les Pods
+kubectl get pods
 
-### Afficher les Nodes
-` kubectl get nodes `
+# Afficher les Nodes
+kubectl get nodes
 
-### Créer un déploiement
-` kubectl create deployment mon-app --image=nginx `
+# Créer un déploiement
+kubectl create deployment mon-app --image=nginx
 
-### Augmenter le nombre de Pods à 3
-` kubectl scale deployment mon-app --replicas=3 ` 
+# Augmenter le nombre de Pods à 3
+kubectl scale deployment mon-app --replicas=3
 
-### Supprimer le déploiement
-` kubectl delete deployment mon-app `
+# Supprimer le déploiement
+kubectl delete deployment mon-app
+````
 
 **À retenir**
 
@@ -280,10 +272,14 @@ Cette page explique pourquoi on ne crée presque jamais de pods à la main et pr
 
 ## Autres sources
 
+<u>**[Vidéo Youtube de la communauté Kubernetes](https://www.youtube.com/watch?v=3I9PkvZ80BQ&list=PL69nYSiGNLP3gnjWTAG-dFruYZ8fiIGKs)**</u>
+
+Dans la chaîne Youtube CNFC, Cette courte vidéo, produite par la CNCF (Cloud Native Computing Foundation), présente les bases de Kubernetes sous la forme d'une histoire illustrée pour enfants. Plutôt que de passer par des définitions techniques, elle utilise des images simples pour montrer comment une application trouve sa place dans Kubernetes et ce dont elle a besoin pour bien fonctionner. En quelques minutes, elle fait découvrir les notions principales que nous verrons ensemble, comme les conteneurs, les pods, les Services ou les namespaces. C'est une bonne façon d'entrer dans le sujet en douceur, avant de passer à la pratique.
+
+
 <u>**[Chaîne de la communauté Kubernetes](https://www.youtube.com/@KubernetesCommunity)**</u>
 
-
-Elle est gérée par les contributeurs et contient les enregistrements des réunions des groupes de travail.
+Elle est gérée par les contributeurs et contient les enregistrements des réunions des groupes de travail. 
 
 <u>**[Aurélie Vache](https://www.youtube.com/c/AurelieVache)**</u>
 
