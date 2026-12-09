@@ -6,7 +6,7 @@ weight = 1
 +++
 
 > [!info] 
-> Le sujet présenté est sur le logiciel Kubernetes. 
+> La technologie présentée est Kubernetes. 
 
 ## Kubernetes (K8S) 
 

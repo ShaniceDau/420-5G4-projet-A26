@@ -616,7 +616,7 @@ Windows (PowerShell) :
 
 **Partie B.** Consultez l'historique des versions du Deployment, puis revenez à la version précédente.
 
-**Partie C (bonus).** Demandez une mise à jour vers l'image `citations:v3`, qui n'existe pas. Observez l'état des Pods et testez l'application. Réparez ensuite la situation.
+**Partie C.** Demandez une mise à jour vers l'image `citations:v3`, qui n'existe pas. Observez l'état des Pods et testez l'application. Réparez ensuite la situation.
 
 #### Ce qu'il faut savoir
 
